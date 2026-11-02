@@ -1,6 +1,12 @@
 const express = require("express");
 const app = express();
+const morgan = require("morgan");
 let products = require("./utils/products");
+
+// Middlewares
+app.use(express.json());
+app.use(express.urlencoded({extended:true}));
+app.use(morgan('dev'));
 
 // Get all products
 app.get('/products', function(req,res) {
@@ -11,8 +17,8 @@ app.get('/products', function(req,res) {
 // Get specfic product
 app.get('/product/:id', function(req,res) {
     console.log(req.params);
-    let {id} = req.params;
-    res.send(id);
+    console.log(req.body);
+    res.send(req.body);
 });
 
 // Update product
