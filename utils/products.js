@@ -1,146 +1,134 @@
-const products = [
+let products = [
     {
-      id: 1,
-      title: "Wireless Bluetooth Headphones",
-      price: 59.99,
-      description: "Over-ear active noise-cancelling wireless headphones with 30-hour battery life.",
-      category: "Electronics",
-      image: "https://example.com",
-      rating: {
-        rate: 4.5,
-        count: 120
-      },
-      stock: 45,
-      inStock: true
+      "id": 1,
+      "name": "Wireless Bluetooth Headphones",
+      "description": "High-quality wireless headphones with noise cancellation and deep bass.",
+      "price": 2499,
+      "category": "Electronics",
+      "brand": "boAt",
+      "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500",
+      "rating": 4.5,
+      "stock": 25,
+      "discount": 15,
+      "isFeatured": true
     },
     {
-      id: 2,
-      title: "Ergonomic Office Chair",
-      price: 249.50,
-      description: "Mesh office chair with lumbar support, adjustable armrests, and smooth-rolling casters.",
-      category: "Furniture",
-      image: "https://example.com",
-      rating: {
-        rate: 4.2,
-        count: 85
-      },
-      stock: 12,
-      inStock: true
+      "id": 2,
+      "name": "Smart Watch Series 5",
+      "description": "Smartwatch with fitness tracking, heart rate monitoring and notifications.",
+      "price": 3999,
+      "category": "Electronics",
+      "brand": "Noise",
+      "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500",
+      "rating": 4.3,
+      "stock": 18,
+      "discount": 10,
+      "isFeatured": true
     },
     {
-      id: 3,
-      title: "Mechanical Gaming Keyboard",
-      price: 89.99,
-      description: "RGB backlit mechanical keyboard with tactile blue switches and aluminum frame.",
-      category: "Electronics",
-      image: "https://example.com",
-      rating: {
-        rate: 4.7,
-        count: 310
-      },
-      stock: 0,
-      inStock: false
+      "id": 3,
+      "name": "Classic White Sneakers",
+      "description": "Comfortable and stylish sneakers suitable for everyday casual wear.",
+      "price": 1999,
+      "category": "Footwear",
+      "brand": "Nike",
+      "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500",
+      "rating": 4.6,
+      "stock": 30,
+      "discount": 20,
+      "isFeatured": false
     },
     {
-      id: 4,
-      title: "Stainless Steel Water Bottle",
-      price: 24.00,
-      description: "Double-walled vacuum insulated bottle keeps drinks cold for 24 hours or hot for 12 hours.",
-      category: "Lifestyle",
-      image: "https://example.com",
-      rating: {
-        rate: 4.8,
-        count: 530
-      },
-      stock: 100,
-      inStock: true
+      "id": 4,
+      "name": "Men's Casual T-Shirt",
+      "description": "Premium cotton round-neck t-shirt with a comfortable regular fit.",
+      "price": 799,
+      "category": "Clothing",
+      "brand": "Puma",
+      "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500",
+      "rating": 4.2,
+      "stock": 50,
+      "discount": 5,
+      "isFeatured": false
     },
     {
-      id: 5,
-      title: "Smart Fitness Watch",
-      price: 129.99,
-      description: "Tracks heart rate, sleep patterns, daily steps, and notifications from your smartphone.",
-      category: "Wearables",
-      image: "https://example.com",
-      rating: {
-        rate: 4.3,
-        count: 215
-      },
-      stock: 30,
-      inStock: true
+      "id": 5,
+      "name": "Leather Backpack",
+      "description": "Spacious backpack with multiple compartments for travel and daily use.",
+      "price": 1799,
+      "category": "Accessories",
+      "brand": "Wildcraft",
+      "image": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500",
+      "rating": 4.4,
+      "stock": 12,
+      "discount": 12,
+      "isFeatured": true
     },
     {
-      id: 6,
-      title: "USB-C Hub Multiport Adapter",
-      price: 35.99,
-      description: "7-in-1 USB-C adapter with HDMI 4K, SD card reader, and power delivery charging port.",
-      category: "Accessories",
-      image: "https://example.com",
-      rating: {
-        rate: 4.4,
-        count: 180
-      },
-      stock: 75,
-      inStock: true
+      "id": 6,
+      "name": "Modern Sunglasses",
+      "description": "UV-protected stylish sunglasses designed for everyday outdoor use.",
+      "price": 999,
+      "category": "Accessories",
+      "brand": "Ray-Ban",
+      "image": "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=500",
+      "rating": 4.1,
+      "stock": 40,
+      "discount": 8,
+      "isFeatured": false
     },
     {
-      id: 7,
-      title: "LED Desk Lamp with Wireless Charger",
-      price: 42.50,
-      description: "Dimmable eye-caring LED desk lamp featuring a built-in Qi wireless charging pad.",
-      category: "Home & Office",
-      image: "https://example.com",
-      rating: {
-        rate: 4.6,
-        count: 95
-      },
-      stock: 20,
-      inStock: true
+      "id": 7,
+      "name": "Gaming Mechanical Keyboard",
+      "description": "RGB backlit mechanical keyboard with responsive keys for gaming.",
+      "price": 2999,
+      "category": "Electronics",
+      "brand": "Redragon",
+      "image": "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=500",
+      "rating": 4.7,
+      "stock": 15,
+      "discount": 18,
+      "isFeatured": true
     },
     {
-      id: 8,
-      title: "Portable SSD 1TB",
-      price: 99.00,
-      description: "High-speed external solid-state drive with USB 3.2 Gen 2 interface and rugged design.",
-      category: "Electronics",
-      image: "https://example.com",
-      rating: {
-        rate: 4.9,
-        count: 420
-      },
-      stock: 8,
-      inStock: true
+      "id": 8,
+      "name": "Ceramic Coffee Mug",
+      "description": "Minimalist ceramic coffee mug perfect for home and office use.",
+      "price": 399,
+      "category": "Home & Kitchen",
+      "brand": "Home Centre",
+      "image": "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=500",
+      "rating": 4.0,
+      "stock": 60,
+      "discount": 0,
+      "isFeatured": false
     },
     {
-      id: 9,
-      title: "Cotton Hoodie Sweatshirt",
-      price: 45.00,
-      description: "Soft fleece-lined pullover hoodie with a front kangaroo pocket and ribbed cuffs.",
-      category: "Apparel",
-      image: "https://example.com",
-      rating: {
-        rate: 4.1,
-        count: 64
-      },
-      stock: 0,
-      inStock: false
+      "id": 9,
+      "name": "Portable Bluetooth Speaker",
+      "description": "Compact portable speaker with powerful sound and long battery life.",
+      "price": 1499,
+      "category": "Electronics",
+      "brand": "JBL",
+      "image": "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=500",
+      "rating": 4.5,
+      "stock": 22,
+      "discount": 15,
+      "isFeatured": false
     },
     {
-      id: 10,
-      title: "Wireless Vertical Mouse",
-      price: 32.99,
-      description: "Ergonomic vertical design reduces wrist strain during long hours of computer work.",
-      category: "Electronics",
-      image: "https://example.com",
-      rating: {
-        rate: 4.5,
-        count: 150
-      },
-      stock: 55,
-      inStock: true
+      "id": 10,
+      "name": "Classic Analog Wrist Watch",
+      "description": "Elegant analog wristwatch with a premium dial and adjustable strap.",
+      "price": 2499,
+      "category": "Accessories",
+      "brand": "Fossil",
+      "image": "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=500",
+      "rating": 4.6,
+      "stock": 10,
+      "discount": 25,
+      "isFeatured": true
     }
-  ];
-
+]
 
 module.exports = products;
-  
