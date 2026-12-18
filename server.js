@@ -5,11 +5,13 @@ const productRoute = require("./routes/productRoute");
 const userRoute = require("./routes/userRoute");
 const cartRoute = require("./routes/cartRoute");
 const wishlistRoute = require("./routes/wishlistRoute");
+const helmet = require("helmet");
 
 // Middlewares
 app.use(express.json());
 app.use(express.urlencoded({extended:true}));
 app.use(morgan('dev'));
+app.use(helmet());
 
 app.use('/product', productRoute);
 app.use('/user', userRoute);
