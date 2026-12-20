@@ -40,7 +40,7 @@ let User = mongoose.model('User', userSchema);
 /* CRUD OPERATION */
 
 // 1. Create a User
-app.post('/user', async function(req,res) {
+app.post('/users', async function(req,res) {
     let userData = req.body;
     let createdUser = await User.create(userData);
 
@@ -50,6 +50,8 @@ app.post('/user', async function(req,res) {
             user : createdUser
         }
     );
+
+    // Here add logic that if user is already created it should the message that user is already created
 })
 
 // 2. Get all Users
@@ -72,6 +74,40 @@ app.get('/users/:id', async function(req,res) {
         user
     });
 });
+
+// 4. Update a User
+app.put('/users/:id', async function(req,res) {
+    let {id} = req.params;
+    let updatedDetails = req.body;
+
+    let updatedUser = await User.findByIdAndUpdate(id,updatedDetails, {new : true});
+
+    res.json({
+        message : 'User has been updated successfully',
+        updatedUser
+    })
+});
+
+// 5. Delete a User
+app.delete('/users/:id', async function(req,res) {
+    let {id} = req.params;
+    
+    if (!id) {
+        res.json({
+            message : 'User does not exist'
+        });
+    }
+    
+    else {
+        let deletedUser = await User.findByIdAndDelete(id);
+        res.json({
+            message : 'User has been deleted successfully',
+            deletedUser
+        });
+    }
+
+    // Here add logic that if user is already deleted it should the message that user is already deleted
+})
 
 app.listen(3000, function() {
     console.log("Server started on Port 3000"); 
