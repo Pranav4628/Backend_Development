@@ -21,7 +21,6 @@ app.use(express.urlencoded({extended:true}));
 app.use(morgan('dev'));
 
 app.use('/product', productRoute);
-app.use('/user', userRoute);
 app.use('/cart', cartRoute);
 app.use('/wishlist', wishlistRoute);
 
