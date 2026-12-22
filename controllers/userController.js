@@ -45,7 +45,7 @@ const createPost = async function(req,res) {
     }
 }
 
-// Create a new 'Content' using Reference Method
+// Create a new 'Content' using Referencing Method
 const createContent = async function(req,res) {
     try {
         let {id} = req.params;
@@ -71,6 +71,33 @@ const createContent = async function(req,res) {
             createdContent
         })
 
+    } catch (error) {
+        console.log(error);
+    }
+}
+
+// Get all 'Contents' using Referencing Method
+const getAllContents = async function(req,res) {
+    try {
+        let {id} = req.params;
+
+        let isValidId = mongoose.isValidObjectId(id);
+
+        if (!isValidId) {
+            return res.status(404).json({
+                message : "User not Found"
+            });
+        }
+
+        let allContents = await Content.find({user : id}).populate('user', 'name email').select('link title');
+
+        // To get all details excluding password and type
+        // let allContents = await Content.find({user : id}).populate('user', '-password').select('-type');
+
+        res.status(200).json({
+            message : 'Fetched all contents of particular User',
+            content : allContents
+        })
     } catch (error) {
         console.log(error);
     }
@@ -140,6 +167,7 @@ const deleteUser = async function (req,res) {
 }
 
 module.exports = {
+    getAllContents,
     createUser,
     createPost,
     createContent,
