@@ -1,4 +1,6 @@
+const mongoose = require('mongoose');
 const User = require('../models/userModel');
+const Content = require('../models/userContentModel');
 
 /* CRUD OPERATION */
 
@@ -38,6 +40,37 @@ const createPost = async function(req,res) {
             message : 'Post has been created successfully',
             userData
         })
+    } catch (error) {
+        console.log(error);
+    }
+}
+
+// Create a new 'Content' using Reference Method
+const createContent = async function(req,res) {
+    try {
+        let {id} = req.params;
+        let {link, type, title} = req.body;
+
+        const isValid = mongoose.isValidObjectId(id);
+
+        if (!isValid) {
+            return res.status(404).json({
+                message : "User not Found",
+            });
+        }
+
+        let createdContent = await Content.create({
+            user : id,
+            link,
+            type,
+            title
+        });
+
+        res.status(200).json({
+            message : 'Content has been created successfully',
+            createdContent
+        })
+
     } catch (error) {
         console.log(error);
     }
@@ -109,6 +142,7 @@ const deleteUser = async function (req,res) {
 module.exports = {
     createUser,
     createPost,
+    createContent,
     getAllUsers,
     getUser,
     updateUser,
