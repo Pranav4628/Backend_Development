@@ -19,6 +19,30 @@ const createUser = async function(req,res) {
     // Here add logic that if user is already created it should show message that user already exists
 }
 
+// Create a new 'Post' using Embedding Method
+const createPost = async function(req,res) {
+    try {
+        let {id} = req.params;
+        let {title,description} = req.body;
+
+        let userData = await User.findById(id);
+
+        userData.posts.push({
+            title,
+            description
+        });
+
+        await userData.save();
+
+        res.json({
+            message : 'Post has been created successfully',
+            userData
+        })
+    } catch (error) {
+        console.log(error);
+    }
+}
+
 // 2. Get all Users
 const getAllUsers = async function(req,res) {
     try {
@@ -84,6 +108,7 @@ const deleteUser = async function (req,res) {
 
 module.exports = {
     createUser,
+    createPost,
     getAllUsers,
     getUser,
     updateUser,

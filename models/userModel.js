@@ -20,7 +20,15 @@ const userSchema = mongoose.Schema({
 
     age : {
         type : Number
-    }
+    },
+
+    // 1. Embedding Relationship Method
+    posts : [
+        {
+            title : String,
+            description : String
+        }
+    ]
 });
 
 // Creating the Model
