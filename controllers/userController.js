@@ -2,6 +2,7 @@ const mongoose = require('mongoose');
 const User = require('../models/userModel');
 const Content = require('../models/userContentModel');
 const bcrypt = require('bcryptjs');
+const jwt = require('jsonwebtoken');
 
 /* CRUD OPERATION */
 
@@ -50,12 +51,20 @@ const loginUser = async function(req,res) {
                 message : 'Invalid Credentials'
             });
         }
+        
+        // If everything is correct generate token and display user details with token
+        let payload = {
+            _id : userDetails._id,
+            email : userDetails.email
+        }
 
-        // If everything is correct
+        const token = jwt.sign(payload,"verifyUserlogin"); // Here 'verfiyUserlogin' is the secret key which is used to encryt or decrypt the payload
+
         res.status(200).json({
             message : 'User has been logged in Successfully',
             email,
-            password : userDetails.password
+            password : userDetails.password,
+            token
         });
 
     } catch (error) {
