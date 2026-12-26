@@ -75,10 +75,10 @@ const loginUser = async function(req,res) {
 // Create a new 'Post' using Embedding Method
 const createPost = async function(req,res) {
     try {
-        let {id} = req.params;
+        let {_id} = req.user;
         let {title,description} = req.body;
 
-        let userData = await User.findById(id);
+        let userData = await User.findById(_id);
 
         userData.posts.push({
             title,
