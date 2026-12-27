@@ -22,6 +22,12 @@ const userSchema = mongoose.Schema({
         type : Number
     },
 
+    role : {
+        type : String,
+        enum : ['Admin', 'Seller', 'Customer'],
+        required : true
+    },
+
     // 1. Embedding Relationship Method
     posts : [
         {

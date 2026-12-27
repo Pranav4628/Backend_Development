@@ -27,4 +27,24 @@ function auth(req,res,next) {
     next();
 }
 
-module.exports = auth;
+function checkRole(user) {
+
+    return function(req,res,next) {
+        console.log(user);
+        
+        let isAvailable = user.includes(req.user.role);
+        console.log("Data", isAvailable);
+
+        if (!isAvailable) {
+            return res.status(401).json({
+                message : 'Unauthorized'
+            });
+        }
+        next();
+    }
+}
+
+module.exports = {
+    auth,
+    checkRole
+}

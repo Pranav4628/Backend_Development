@@ -9,7 +9,7 @@ const jwt = require('jsonwebtoken');
 // 1. Create a User (User Registration)
 const createUser = async function(req,res) {
     try {
-        let {name,email,password,age} = req.body;
+        let {name,email,password,age,role} = req.body;
         const saltVal = await bcrypt.genSalt(5);
         const hashedPass = await bcrypt.hash(password,saltVal);
 
@@ -17,7 +17,8 @@ const createUser = async function(req,res) {
             name,
             email,
             password : hashedPass,
-            age
+            age,
+            role
         });
 
         res.status(201).json({
@@ -55,7 +56,8 @@ const loginUser = async function(req,res) {
         // If everything is correct generate token and display user details with token
         let payload = {
             _id : userDetails._id,
-            email : userDetails.email
+            email : userDetails.email,
+            role : userDetails.role
         }
 
         const token = jwt.sign(payload,"verifyUserlogin"); // Here 'verfiyUserlogin' is the secret key which is used to encryt or decrypt the payload
@@ -155,6 +157,7 @@ const getAllContents = async function(req,res) {
 }
 
 // 2. Get all Users
+// This info can only be accessed by Admin
 const getAllUsers = async function(req,res) {
     try {
         let users = await User.find();
