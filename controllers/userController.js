@@ -60,7 +60,7 @@ const loginUser = async function(req,res) {
             role : userDetails.role
         }
 
-        const token = jwt.sign(payload,"verifyUserlogin"); // Here 'verfiyUserlogin' is the secret key which is used to encryt or decrypt the payload
+        const token = jwt.sign(payload, process.env.JWT_SECRET); // Here 'verfiyUserlogin' is the secret key which is used to encryt or decrypt the payload
 
         res.status(200).json({
             message : 'User has been logged in Successfully',
