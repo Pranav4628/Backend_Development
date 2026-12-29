@@ -1,18 +1,29 @@
 const mongoose = require('mongoose');
 const User = require('../models/userModel');
 const Content = require('../models/userContentModel');
+const bcrypt = require('bcryptjs');
+const jwt = require('jsonwebtoken');
 
 /* CRUD OPERATION */
 
-// 1. Create a User
+// 1. Create a User (User Registration)
 const createUser = async function(req,res) {
     try {
-        let userData = req.body;
-        let createdUser = await User.create(userData);
+        let {name,email,password,age,role} = req.body;
+        const saltVal = await bcrypt.genSalt(5);
+        const hashedPass = await bcrypt.hash(password,saltVal);
 
-        res.status(200).json({
+        let createdUser = await User.create({
+            name,
+            email,
+            password : hashedPass,
+            age,
+            role
+        });
+
+        res.status(201).json({
             message : 'User created successfully',
-            user : createdUser
+            createdUser
         })
     } catch (error) {
         console.log(error);
@@ -21,13 +32,55 @@ const createUser = async function(req,res) {
     // Here add logic that if user is already created it should show message that user already exists
 }
 
+// User login
+const loginUser = async function(req,res) {
+    try {
+        let {email,password} = req.body;
+
+        let userDetails = await User.findOne({email}); 
+
+        if (!userDetails) {
+            return res.status(404).json({
+                message : 'Invalid Credentials'
+            });
+        }
+
+        const comparePass = await bcrypt.compare(password, userDetails.password);
+
+        if (!comparePass) {
+            return res.status(401).json({
+                message : 'Invalid Credentials'
+            });
+        }
+        
+        // If everything is correct generate token and display user details with token
+        let payload = {
+            _id : userDetails._id,
+            email : userDetails.email,
+            role : userDetails.role
+        }
+
+        const token = jwt.sign(payload, process.env.JWT_SECRET); // Here 'verfiyUserlogin' is the secret key which is used to encryt or decrypt the payload
+
+        res.status(200).json({
+            message : 'User has been logged in Successfully',
+            email,
+            password : userDetails.password,
+            token
+        });
+
+    } catch (error) {
+        console.log(error);
+    }
+}
+
 // Create a new 'Post' using Embedding Method
 const createPost = async function(req,res) {
     try {
-        let {id} = req.params;
+        let {_id} = req.user;
         let {title,description} = req.body;
 
-        let userData = await User.findById(id);
+        let userData = await User.findById(_id);
 
         userData.posts.push({
             title,
@@ -104,6 +157,7 @@ const getAllContents = async function(req,res) {
 }
 
 // 2. Get all Users
+// This info can only be accessed by Admin
 const getAllUsers = async function(req,res) {
     try {
         let users = await User.find();
@@ -168,6 +222,7 @@ const deleteUser = async function (req,res) {
 
 module.exports = {
     getAllContents,
+    loginUser,
     createUser,
     createPost,
     createContent,
