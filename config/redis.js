@@ -21,4 +21,7 @@ async function connectRedis() {
     }
 }
 
-module.exports = connectRedis;
+module.exports = {
+    client,
+    connectRedis
+}

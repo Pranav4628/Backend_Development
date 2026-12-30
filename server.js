@@ -10,7 +10,7 @@ const connectDB = require("./config/mongoDB");
 const userRoute = require("./routes/userRoute");
 const {rateLimit} = require('express-rate-limit');
 const compression = require('compression')
-const connectRedis = require('./config/redis')
+const {connectRedis} = require('./config/redis')
 
 
 const limiter = rateLimit({
