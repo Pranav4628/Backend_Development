@@ -22,6 +22,8 @@ const createUser = async function(req,res) {
             role
         });
 
+        await client.del("allUsers");
+
         res.status(201).json({
             message : 'User created successfully',
             createdUser
@@ -89,6 +91,8 @@ const createPost = async function(req,res) {
         });
 
         await userData.save();
+
+        await client.del("allUsers");
 
         res.json({
             message : 'Post has been created successfully',
@@ -212,9 +216,11 @@ const updateUser = async function(req,res) {
 
         let updatedUser = await User.findByIdAndUpdate(id, updatedDetails, {new : true});
 
+        await client.del("allUsers");
+
         res.status(200).json({
             message : 'User has been updated successfully',
-            updatedDetails
+            updatedUser
         });
     } catch (error) {
         console.log(error);
@@ -227,9 +233,11 @@ const deleteUser = async function (req,res) {
         let {id} = req.params;
         let deletedUser = await User.findByIdAndDelete(id);
 
+        await client.del("allUsers");
+
         res.status(200).json({
             message : 'User has been deleted successfully',
-            deleteUser
+            deletedUser
         });
     } catch (error) {
         console.log(error);
