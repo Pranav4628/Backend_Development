@@ -1,13 +1,8 @@
 const {createClient} = require('redis');
 
 const client = createClient({
-    username: 'default',
-    password: 'mWZB7NoczVqN57CmFWDAawfm8V6dm4lk',
-    socket: {
-        host: 'bulb-achiever-vigorous-97355.db.redis.io',
-        port: 10907
-    }
-});
+    url: process.env.REDIS_URL
+  });
 
 client.on('error', err => console.log('Redis Client Error', err));
 
