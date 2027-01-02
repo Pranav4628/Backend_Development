@@ -10,6 +10,7 @@ const connectDB = require("./config/mongoDB");
 const userRoute = require("./routes/userRoute");
 const {rateLimit} = require('express-rate-limit');
 const compression = require('compression')
+const {connectRedis} = require('./config/redis')
 
 
 const limiter = rateLimit({
@@ -33,4 +34,5 @@ app.use('/wishlist', wishlistRoute);
 app.listen(process.env.PORT, function() {
     console.log("Server started on Port 3000"); 
     connectDB();
+    connectRedis();
 });

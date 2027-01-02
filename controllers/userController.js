@@ -3,6 +3,7 @@ const User = require('../models/userModel');
 const Content = require('../models/userContentModel');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
+const {client} = require('../config/redis');
 
 /* CRUD OPERATION */
 
@@ -20,6 +21,8 @@ const createUser = async function(req,res) {
             age,
             role
         });
+
+        await client.del("allUsers");
 
         res.status(201).json({
             message : 'User created successfully',
@@ -88,6 +91,8 @@ const createPost = async function(req,res) {
         });
 
         await userData.save();
+
+        await client.del("allUsers");
 
         res.json({
             message : 'Post has been created successfully',
@@ -160,12 +165,29 @@ const getAllContents = async function(req,res) {
 // This info can only be accessed by Admin
 const getAllUsers = async function(req,res) {
     try {
+        // 1. Pehele Redis me dhundo
+        let cachedUsers = await client.get("allUsers");
+
+        if (cachedUsers) {
+            return res.status(200).json({
+                isCached : true,
+                message : 'All Users',
+                users : JSON.parse(cachedUsers)
+            });
+        }
+
+        // 2. Agar Redis me nhi hai to DB me dhundo
         let users = await User.find();
 
+        // 3. Aur phir Redis me store kro
+        await client.set("allUsers", JSON.stringify(users)); // client.set(key, value)
+
         res.status(200).json({
-            message : 'Fetched All User',
+            isCached : false,
+            message : 'All Users',
             users
         });
+
     } catch (error) {
         console.log(error);
     }
@@ -194,9 +216,11 @@ const updateUser = async function(req,res) {
 
         let updatedUser = await User.findByIdAndUpdate(id, updatedDetails, {new : true});
 
+        await client.del("allUsers");
+
         res.status(200).json({
             message : 'User has been updated successfully',
-            updatedDetails
+            updatedUser
         });
     } catch (error) {
         console.log(error);
@@ -209,9 +233,11 @@ const deleteUser = async function (req,res) {
         let {id} = req.params;
         let deletedUser = await User.findByIdAndDelete(id);
 
+        await client.del("allUsers");
+
         res.status(200).json({
             message : 'User has been deleted successfully',
-            deleteUser
+            deletedUser
         });
     } catch (error) {
         console.log(error);
